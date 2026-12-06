@@ -99,7 +99,7 @@
 <p>And there is an even deeper point.</p>
 <p><strong>The original sample space is not necessarily unique.</strong></p>
 <p>Imagine that two different probability spaces,</p>
-<div class="math-display" role="math">(Ω₁, ℱ_1, P₁) and (Ω₂, ℱ_2, P₂),</div>
+<div class="math-display" role="math">(Ω₁, ℱ₁, P₁) and (Ω₂, ℱ₂, P₂),</div>
 <p>are mapped into the same numerical space through two random variables, <span class="math-inline" role="math">X₁</span> and <span class="math-inline" role="math">X₂</span>.</p>
 <p>It is possible that both mappings produce exactly the same distribution:</p>
 <div class="math-display" role="math">Pₓ₁ = Pₓ₂</div>
@@ -128,10 +128,10 @@
 <div class="math-display" role="math">x₁, x₂, …, xₙ∈ℝ<sup>d</sup></div>
 <p>We assume that these observations provide information about an underlying data distribution <span class="math-inline" role="math">Pₓ</span>.</p>
 <p>The goal of generative modeling is to learn a parameterized distribution:</p>
-<div class="math-display" role="math">P_θ ≈ Pₓ</div>
+<div class="math-display" role="math">P<sub>θ</sub> ≈ Pₓ</div>
 <p>Here:</p>
-<ul><li><span class="math-inline" role="math">Pₓ</span> is the data distribution we want to model.</li><li><span class="math-inline" role="math">P_θ</span> is the distribution learned by our generative model.</li><li><span class="math-inline" role="math">θ</span> represents the model&#39;s learnable parameters.</li></ul>
-<p>Once the model learns a sufficiently good approximation of the data distribution, it can generate new samples from <span class="math-inline" role="math">P_θ</span>.</p>
+<ul><li><span class="math-inline" role="math">Pₓ</span> is the data distribution we want to model.</li><li><span class="math-inline" role="math">P<sub>θ</sub></span> is the distribution learned by our generative model.</li><li><span class="math-inline" role="math">θ</span> represents the model&#39;s learnable parameters.</li></ul>
+<p>Once the model learns a sufficiently good approximation of the data distribution, it can generate new samples from <span class="math-inline" role="math">P<sub>θ</sub></span>.</p>
 <p>These samples may be new images, pieces of text, audio signals, or other forms of data.</p>
 <p>But notice what the model has actually learned.</p>
 <p>It has learned to approximate the distribution of the <strong>observations</strong>, not to recover the complete underlying reality that produced them.</p>
