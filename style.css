@@ -86,3 +86,13 @@ main h3{font-size:16px;margin:0 0 4px}main p{margin:0 0 15px}
   .article-content h2{font-size:19px;margin-top:32px}
   .article-content p,.article-content li{font-size:14px}
 }
+
+
+/* Blog-style mathematical callouts presented as bullet points */
+.article-content .math-bullets{list-style:disc;padding-left:25px;margin:5px 0 20px}
+.article-content .math-bullets li{padding:10px 14px;margin:8px 0;background:var(--surface-alt);border:1px solid var(--line);border-radius:10px;line-height:1.7}
+.article-content .math-expression{font-family:Georgia,"Times New Roman",serif;font-size:16px;letter-spacing:.01em;color:var(--text)}
+.article-content .article-quote{margin:18px 0 24px;padding:4px 0 4px 18px;border-left:3px solid var(--accent);color:var(--muted)}
+.article-content .article-quote p{margin:0;font-size:16px;font-style:italic}
+.article-content .article-conclusion{margin-top:18px;padding:15px 18px;background:var(--surface-alt);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;color:var(--text)}
+.article-content .article-conclusion p{font-style:normal}
