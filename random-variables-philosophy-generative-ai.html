@@ -316,7 +316,7 @@ window.MathJax = {
   var source = document.getElementById('article-markdown').textContent.trim();
   var withMath = source
     .replace(/\\\[([\s\S]*?)\\\]/g, function (_, formula) {
-      return '\\n\\n<div class="math-display">\\[' + formula + '\\]</div>\\n\\n';
+      return '\n\n<div class="math-display">\\[' + formula + '\\]</div>\n\n';
     })
     .replace(/\\\(([\s\S]*?)\\\)/g, function (_, formula) {
       return '<span class="math-inline">\\(' + formula + '\\)</span>';
