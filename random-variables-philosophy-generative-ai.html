@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="A reflection on random variables, probability spaces, philosophy, and generative AI.">
 <title>Random Variables, Philosophy, and Generative AI | Rajat Kumar Mishra</title>
-<link rel="stylesheet" href="style.css?v=20261206-2">
+<link rel="stylesheet" href="style.css?v=20261206-3">
 <script>
 (function(){
   try {
@@ -54,7 +54,7 @@
 <p>For example, an image of a cat is represented by a matrix of pixel values. We do not work directly with every physical detail of the cat. We work with a numerical representation of the image.</p>
 <p>However, there are two important points to understand.</p>
 <p>First, a random variable is not itself random in the usual sense. Mathematically, it is a <strong>deterministic function</strong>:</p>
-<div class="math-display" role="math">X : Ωarrowℝ<sup>d</sup></div>
+<div class="math-display" role="math">X : Ω→ℝ<sup>d</sup></div>
 <p>It takes an outcome <span class="math-inline" role="math">ω∈Ω</span> and maps it to a numerical value <span class="math-inline" role="math">x = X(ω)</span>.</p>
 <p>The randomness comes from the outcome <span class="math-inline" role="math">ω</span>, which is governed by the probability measure <span class="math-inline" role="math">P</span>. The function <span class="math-inline" role="math">X</span> simply tells us how to represent that outcome numerically.</p>
 <p>So, in the cave analogy, the random variable is not the shadow itself. It is closer to the rule or mechanism that produces the shadow. The observed numerical value is the shadow.</p>
@@ -82,7 +82,7 @@
 <p>Suppose we have a probability space:</p>
 <div class="math-display" role="math">(Ω, ℱ, P)</div>
 <p>and a measurable random variable:</p>
-<div class="math-display" role="math">X : Ωarrowℝ<sup>d</sup></div>
+<div class="math-display" role="math">X : Ω→ℝ<sup>d</sup></div>
 <p>Here, <span class="math-inline" role="math">X</span> maps outcomes from the original sample space into a numerical space.</p>
 <p>This mapping allows us to define a new probability distribution on <span class="math-inline" role="math">ℝ<sup>d</sup></span>, called the <strong>pushforward distribution</strong>.</p>
 <p>We denote it by <span class="math-inline" role="math">Pₓ</span>, and define it as:</p>
@@ -99,7 +99,7 @@
 <p>And there is an even deeper point.</p>
 <p><strong>The original sample space is not necessarily unique.</strong></p>
 <p>Imagine that two different probability spaces,</p>
-<div class="math-display" role="math">(Ω₁, ℱ₁, P₁) and (Ω₂, ℱ₂, P₂),</div>
+<div class="math-display" role="math">(Ω₁, ℱ_1, P₁) and (Ω₂, ℱ_2, P₂),</div>
 <p>are mapped into the same numerical space through two random variables, <span class="math-inline" role="math">X₁</span> and <span class="math-inline" role="math">X₂</span>.</p>
 <p>It is possible that both mappings produce exactly the same distribution:</p>
 <div class="math-display" role="math">Pₓ₁ = Pₓ₂</div>
@@ -151,6 +151,6 @@
 </div>
 </main>
 <footer class="footer"><div class="wrap footer-inner"><span>© <span class="year">2026</span> Rajat Kumar Mishra · Built with GitHub Pages</span><a href="analytics.html">Visitor Analytics (Owner)</a></div></footer>
-<script src="site.js?v=20261206-2" defer></script>
+<script src="site.js?v=20261206-3" defer></script>
 </body>
 </html>
