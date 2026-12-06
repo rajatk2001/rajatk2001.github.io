@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="A reflection on random variables, probability spaces, philosophy, and generative AI.">
 <title>Random Variables, Philosophy, and Generative AI | Rajat Kumar Mishra</title>
-<link rel="stylesheet" href="style.css?v=20261206-1">
+<link rel="stylesheet" href="style.css?v=20261206-2">
 <script>
 (function(){
   try {
@@ -30,301 +30,127 @@
 <main class="wrap article-page">
 <div class="article-shell">
 <a class="article-back" href="blog.html">← Back to Blog</a>
-<article class="article-content" id="article-content" aria-label="Blog article"></article>
+<article class="article-content" aria-label="Blog article">
+<h1>Random Variables, Philosophy, and Generative AI</h1>
+<p>When I first started studying the mathematical foundations of machine learning and generative AI, one sentence caught my attention:</p>
+<p><em>“In practice, we do not have access to the probability triplet. Instead, we measure a surrogate of it.”</em></p>
+<p>At first, this sounds like technical mathematical language. But the idea behind it is quite interesting.</p>
+<p>In probability theory, we begin with a <strong>probability triplet</strong> <span class="math-inline" role="math">(Ω, ℱ, P)</span>. It consists of three things:</p>
+<ul><li><strong>Sample space <span class="math-inline" role="math">(Ω)</span>:</strong> The set of all possible outcomes of a random experiment.</li><li><strong>Event space <span class="math-inline" role="math">(ℱ)</span>:</strong> A collection of subsets of <span class="math-inline" role="math">Ω</span> that we can assign probabilities to.</li><li><strong>Probability measure <span class="math-inline" role="math">(P)</span>:</strong> A function that assigns a probability between 0 and 1 to each event in <span class="math-inline" role="math">ℱ</span>.</li></ul>
+<p>Together, these three objects provide the mathematical foundation for describing uncertainty.</p>
+<p>But when we build an AI system, things look very different. Consider a few examples:</p>
+<ul><li>In medical AI, we work with X-ray images.</li><li>In spam detection, we work with email text and numerical features.</li><li>In large language models, we work with sequences of tokens.</li><li>In speech recognition, we work with audio signals.</li></ul>
+<p>We do not directly observe the entire probability space behind these phenomena. What we actually collect are measurements: pixel values, sensor readings, or sequences of tokens.</p>
+<p>The mathematical tool that connects possible outcomes to these measurable values is called a <strong>random variable</strong>.</p>
+<h2>My First Instinct: Plato&#39;s Allegory of the Cave</h2>
+<p>When I first tried to understand this idea, my mind went straight to philosophy, particularly <strong>Plato&#39;s Allegory of the Cave</strong>, from Book VII of <em>The Republic</em>.</p>
+<p>In this story, prisoners have lived inside a dark cave since birth. They are chained in such a way that they can only look at the wall in front of them. Behind them, a fire burns, and people carry different objects past it. These objects cast shadows on the wall.</p>
+<p>Since the prisoners have never seen the objects themselves, they believe that the shadows are the real things.</p>
+<p>This story made me think:</p>
+<p><em>Is a random variable also a kind of shadow of reality? Are we studying only what we can observe, rather than the complete underlying reality?</em></p>
+<p>At first, the comparison seems quite natural.</p>
+<p>We could think of the connection in the following way:</p>
+<ul><li><strong>The underlying outcomes <span class="math-inline" role="math">(Ω)</span>:</strong> The possible outcomes of the world or experiment.</li><li><strong>The random variable <span class="math-inline" role="math">(X)</span>:</strong> The mathematical rule that maps those outcomes into measurable values.</li><li><strong>The observations <span class="math-inline" role="math">(x = X(ω))</span>:</strong> The numerical values that we actually work with.</li></ul>
+<p>For example, an image of a cat is represented by a matrix of pixel values. We do not work directly with every physical detail of the cat. We work with a numerical representation of the image.</p>
+<p>However, there are two important points to understand.</p>
+<p>First, a random variable is not itself random in the usual sense. Mathematically, it is a <strong>deterministic function</strong>:</p>
+<div class="math-display" role="math">X : Ωarrowℝ<sup>d</sup></div>
+<p>It takes an outcome <span class="math-inline" role="math">ω∈Ω</span> and maps it to a numerical value <span class="math-inline" role="math">x = X(ω)</span>.</p>
+<p>The randomness comes from the outcome <span class="math-inline" role="math">ω</span>, which is governed by the probability measure <span class="math-inline" role="math">P</span>. The function <span class="math-inline" role="math">X</span> simply tells us how to represent that outcome numerically.</p>
+<p>So, in the cave analogy, the random variable is not the shadow itself. It is closer to the rule or mechanism that produces the shadow. The observed numerical value is the shadow.</p>
+<p>Second, a random variable is not only useful because we cannot observe everything. It also gives us a mathematical representation that we can work with.</p>
+<p>For example, when we flip a coin, we may know that the possible outcomes are Heads and Tails. We do not need to discover some hidden reality behind them.</p>
+<p>But if we want to perform mathematical operations such as calculating expectations, variances, or gradients, we need a suitable numerical representation. A random variable provides that representation.</p>
+<h2>Why Plato&#39;s Cave Is Not a Perfect Analogy</h2>
+<p>Even after making these adjustments, I had another question:</p>
+<p><em>Is there really a strong connection between Plato&#39;s cave and random variables?</em></p>
+<p>There is an important difference between the two situations.</p>
+<p>In Plato&#39;s story, the prisoners do not know what is happening behind them. They do not understand where the shadows come from or how they are produced.</p>
+<p>In machine learning, our situation is not quite the same.</p>
+<p><strong>1. We design the measurement process.</strong></p>
+<p>When an engineer builds an X-ray machine, designs a sensor, or creates a tokenizer, they understand many of the rules behind the measurement process.</p>
+<p>They have some knowledge of how the physical world is converted into numerical data.</p>
+<p>We are not simply prisoners staring at shadows. In many cases, we have designed the instrument that produces them.</p>
+<p><strong>2. We bring knowledge about the system.</strong></p>
+<p>When building a mathematical model, we often make assumptions about the underlying process.</p>
+<p>For example, we may assume that observations are independent, that a system is symmetric, or that a function is smooth.</p>
+<p>These assumptions help us understand and model the data.</p>
+<p>So, unlike the prisoners in Plato&#39;s cave, we are not completely unaware of what lies behind our observations.</p>
+<p>But this leads to a deeper mathematical question: <strong>How much of the underlying system can we actually recover from the observations?</strong></p>
+<h2>The Mathematical Reality Check</h2>
+<p>To answer this, let us return to probability theory.</p>
+<p>Suppose we have a probability space:</p>
+<div class="math-display" role="math">(Ω, ℱ, P)</div>
+<p>and a measurable random variable:</p>
+<div class="math-display" role="math">X : Ωarrowℝ<sup>d</sup></div>
+<p>Here, <span class="math-inline" role="math">X</span> maps outcomes from the original sample space into a numerical space.</p>
+<p>This mapping allows us to define a new probability distribution on <span class="math-inline" role="math">ℝ<sup>d</sup></span>, called the <strong>pushforward distribution</strong>.</p>
+<p>We denote it by <span class="math-inline" role="math">Pₓ</span>, and define it as:</p>
+<div class="math-display" role="math">Pₓ(B) = P(X⁻¹(B))</div>
+<p>Equivalently,</p>
+<div class="math-display" role="math">Pₓ(B) = P(ω∈Ω : X(ω)∈ B)</div>
+<p>where <span class="math-inline" role="math">B</span> is a measurable subset of <span class="math-inline" role="math">ℝ<sup>d</sup></span>.</p>
+<p>In simple words, we want to know the probability that the observed numerical value falls inside a particular set <span class="math-inline" role="math">B</span>. To calculate this, we look at all the original outcomes that get mapped into <span class="math-inline" role="math">B</span>, and then measure their probability using <span class="math-inline" role="math">P</span>.</p>
+<p>This gives us a new probability space:</p>
+<div class="math-display" role="math">(ℝ<sup>d</sup>, ℬ(ℝ<sup>d</sup>), Pₓ)</div>
+<p>Here, <span class="math-inline" role="math">ℬ(ℝ<sup>d</sup>)</span> is the Borel sigma-algebra, which provides the measurable sets in the numerical space.</p>
+<p>Notice something interesting.</p>
+<p>Once we move to the new probability space, our calculations can be performed using <span class="math-inline" role="math">Pₓ</span>, without explicitly referring to the original sample space <span class="math-inline" role="math">Ω</span>.</p>
+<p>And there is an even deeper point.</p>
+<p><strong>The original sample space is not necessarily unique.</strong></p>
+<p>Imagine that two different probability spaces,</p>
+<div class="math-display" role="math">(Ω₁, ℱ₁, P₁) and (Ω₂, ℱ₂, P₂),</div>
+<p>are mapped into the same numerical space through two random variables, <span class="math-inline" role="math">X₁</span> and <span class="math-inline" role="math">X₂</span>.</p>
+<p>It is possible that both mappings produce exactly the same distribution:</p>
+<div class="math-display" role="math">Pₓ₁ = Pₓ₂</div>
+<p>This means that, from the perspective of the observed numerical distribution, both underlying probability models look identical.</p>
+<p>The observed distribution alone cannot tell us which original probability space was used.</p>
+<p>This is an important limitation. Different underlying models can produce the same observable distribution. Unless we have additional information or assumptions, we cannot uniquely recover the underlying structure from the observations alone.</p>
+<p>So, our knowledge is limited, but it is not necessarily zero. We can still use physical knowledge, measurement models, and mathematical assumptions to learn more about the system.</p>
+<h2>A Better Philosophical Bridge: Immanuel Kant</h2>
+<p>This brings me to another philosopher: <strong>Immanuel Kant</strong>.</p>
+<p>In his book <em>Critique of Pure Reason</em> (1781), Kant made a distinction between two ideas:</p>
+<p><strong>1. Noumenon (the thing-in-itself)</strong></p>
+<p>This refers to reality as it exists independently of how we perceive it. According to Kant, we cannot directly know things as they are in themselves.</p>
+<p><strong>2. Phenomenon (the appearance)</strong></p>
+<p>This refers to reality as it appears to us through our ways of perceiving and understanding the world. Our scientific knowledge is based on this world of appearances.</p>
+<p>I find this distinction more useful than Plato&#39;s cave when thinking about probability and machine learning.</p>
+<p>We can make a loose comparison:</p>
+<ul><li><strong>Noumenon:</strong> The underlying reality that we cannot directly access.</li><li><strong>Phenomenon:</strong> The measurable observations through which we study that reality.</li></ul>
+<p>In probabilistic machine learning, the numerical observations <span class="math-inline" role="math">x = X(ω)</span> and their distribution <span class="math-inline" role="math">Pₓ</span> play a role similar to phenomena. They are the representations available to us for mathematical analysis.</p>
+<p>However, there is one important difference: <span class="math-inline" role="math">Ω</span> is a mathematical sample space, not necessarily Kant&#39;s noumenon itself. The probability space is part of the model we construct to describe uncertainty. Therefore, this is a philosophical analogy, not an exact mathematical equivalence.</p>
+<p>Still, the central idea is useful: <strong>we study the world through the representations available to us, rather than having direct access to everything underlying it.</strong></p>
+<h2>What Does This Mean for Generative AI?</h2>
+<p>Now, let us connect this idea to generative AI.</p>
+<p>When we train a diffusion model, a variational autoencoder, a normalizing flow, or an autoregressive language model, we do not attempt to reconstruct the entire underlying probability space <span class="math-inline" role="math">(Ω, ℱ, P)</span>.</p>
+<p>Instead, we work with observed data.</p>
+<p>For example, suppose we collect millions of images. Each image can be represented as a numerical vector:</p>
+<div class="math-display" role="math">x₁, x₂, …, xₙ∈ℝ<sup>d</sup></div>
+<p>We assume that these observations provide information about an underlying data distribution <span class="math-inline" role="math">Pₓ</span>.</p>
+<p>The goal of generative modeling is to learn a parameterized distribution:</p>
+<div class="math-display" role="math">P_θ ≈ Pₓ</div>
+<p>Here:</p>
+<ul><li><span class="math-inline" role="math">Pₓ</span> is the data distribution we want to model.</li><li><span class="math-inline" role="math">P_θ</span> is the distribution learned by our generative model.</li><li><span class="math-inline" role="math">θ</span> represents the model&#39;s learnable parameters.</li></ul>
+<p>Once the model learns a sufficiently good approximation of the data distribution, it can generate new samples from <span class="math-inline" role="math">P_θ</span>.</p>
+<p>These samples may be new images, pieces of text, audio signals, or other forms of data.</p>
+<p>But notice what the model has actually learned.</p>
+<p>It has learned to approximate the distribution of the <strong>observations</strong>, not to recover the complete underlying reality that produced them.</p>
+<p>For example, a diffusion model learns to generate images that resemble the training data. It does not need to understand every physical detail of the objects represented in those images.</p>
+<p>Similarly, a large language model learns patterns and relationships in token sequences. Its training objective is defined over those sequences, not over the complete reality that language describes.</p>
+<p>This does not mean that generative models learn nothing about the world. The statistical patterns in data can carry meaningful information about the underlying processes. But what the model can learn depends on the data, its architecture, its training objective, and the assumptions we make.</p>
+<h2>Final Thought</h2>
+<p>This brings me back to the sentence that started this discussion:</p>
+<p><em>“In practice, we do not have access to the probability triplet. Instead, we measure a surrogate of it.”</em></p>
+<p>I now see it as more than a technical statement.</p>
+<p>It highlights a basic limitation of scientific modeling. We do not always study a phenomenon in its complete form. We construct mathematical representations of what we can measure, and use those representations to understand, predict, and generate new observations.</p>
+<p>A random variable provides the bridge between possible outcomes and numerical observations. Its pushforward distribution describes the uncertainty we can study in that numerical space.</p>
+<p>And generative AI takes this idea one step further. It learns the distribution of observed data and uses that learned distribution to produce new samples.</p>
+<p>Perhaps the most important point is this:</p>
+<p><strong>Generative AI does not need access to the complete underlying reality to generate convincing observations. It needs to learn the statistical structure of the data it can observe.</strong></p>
+</article>
 </div>
 </main>
 <footer class="footer"><div class="wrap footer-inner"><span>© <span class="year">2026</span> Rajat Kumar Mishra · Built with GitHub Pages</span><a href="analytics.html">Visitor Analytics (Owner)</a></div></footer>
-<script id="article-markdown" type="text/markdown">
-# Random Variables, Philosophy, and Generative AI
-
-When I first started studying the mathematical foundations of machine learning and generative AI, one sentence caught my attention:
-
-*“In practice, we do not have access to the probability triplet. Instead, we measure a surrogate of it.”*
-
-At first, this sounds like technical mathematical language. But the idea behind it is quite interesting.
-
-In probability theory, we begin with a **probability triplet** \((\Omega, \mathcal{F}, P)\). It consists of three things:
-
-- **Sample space \((\Omega)\):** The set of all possible outcomes of a random experiment.
-- **Event space \((\mathcal{F})\):** A collection of subsets of \(\Omega\) that we can assign probabilities to.
-- **Probability measure \((P)\):** A function that assigns a probability between 0 and 1 to each event in \(\mathcal{F}\).
-
-Together, these three objects provide the mathematical foundation for describing uncertainty.
-
-But when we build an AI system, things look very different. Consider a few examples:
-
-- In medical AI, we work with X-ray images.
-- In spam detection, we work with email text and numerical features.
-- In large language models, we work with sequences of tokens.
-- In speech recognition, we work with audio signals.
-
-We do not directly observe the entire probability space behind these phenomena. What we actually collect are measurements: pixel values, sensor readings, or sequences of tokens.
-
-The mathematical tool that connects possible outcomes to these measurable values is called a **random variable**.
-
-## My First Instinct: Plato's Allegory of the Cave
-
-When I first tried to understand this idea, my mind went straight to philosophy, particularly **Plato's Allegory of the Cave**, from Book VII of *The Republic*.
-
-In this story, prisoners have lived inside a dark cave since birth. They are chained in such a way that they can only look at the wall in front of them. Behind them, a fire burns, and people carry different objects past it. These objects cast shadows on the wall.
-
-Since the prisoners have never seen the objects themselves, they believe that the shadows are the real things.
-
-This story made me think:
-
-*Is a random variable also a kind of shadow of reality? Are we studying only what we can observe, rather than the complete underlying reality?*
-
-At first, the comparison seems quite natural.
-
-We could think of the connection in the following way:
-
-- **The underlying outcomes \((\Omega)\):** The possible outcomes of the world or experiment.
-- **The random variable \((X)\):** The mathematical rule that maps those outcomes into measurable values.
-- **The observations \((x = X(\omega))\):** The numerical values that we actually work with.
-
-For example, an image of a cat is represented by a matrix of pixel values. We do not work directly with every physical detail of the cat. We work with a numerical representation of the image.
-
-However, there are two important points to understand.
-
-First, a random variable is not itself random in the usual sense. Mathematically, it is a **deterministic function**:
-
-\[
-X:\Omega\rightarrow\mathbb{R}^d
-\]
-
-It takes an outcome \(\omega\in\Omega\) and maps it to a numerical value \(x=X(\omega)\).
-
-The randomness comes from the outcome \(\omega\), which is governed by the probability measure \(P\). The function \(X\) simply tells us how to represent that outcome numerically.
-
-So, in the cave analogy, the random variable is not the shadow itself. It is closer to the rule or mechanism that produces the shadow. The observed numerical value is the shadow.
-
-Second, a random variable is not only useful because we cannot observe everything. It also gives us a mathematical representation that we can work with.
-
-For example, when we flip a coin, we may know that the possible outcomes are Heads and Tails. We do not need to discover some hidden reality behind them.
-
-But if we want to perform mathematical operations such as calculating expectations, variances, or gradients, we need a suitable numerical representation. A random variable provides that representation.
-
-## Why Plato's Cave Is Not a Perfect Analogy
-
-Even after making these adjustments, I had another question:
-
-*Is there really a strong connection between Plato's cave and random variables?*
-
-There is an important difference between the two situations.
-
-In Plato's story, the prisoners do not know what is happening behind them. They do not understand where the shadows come from or how they are produced.
-
-In machine learning, our situation is not quite the same.
-
-**1. We design the measurement process.**
-
-When an engineer builds an X-ray machine, designs a sensor, or creates a tokenizer, they understand many of the rules behind the measurement process.
-
-They have some knowledge of how the physical world is converted into numerical data.
-
-We are not simply prisoners staring at shadows. In many cases, we have designed the instrument that produces them.
-
-**2. We bring knowledge about the system.**
-
-When building a mathematical model, we often make assumptions about the underlying process.
-
-For example, we may assume that observations are independent, that a system is symmetric, or that a function is smooth.
-
-These assumptions help us understand and model the data.
-
-So, unlike the prisoners in Plato's cave, we are not completely unaware of what lies behind our observations.
-
-But this leads to a deeper mathematical question: **How much of the underlying system can we actually recover from the observations?**
-
-## The Mathematical Reality Check
-
-To answer this, let us return to probability theory.
-
-Suppose we have a probability space:
-
-\[
-(\Omega,\mathcal{F},P)
-\]
-
-and a measurable random variable:
-
-\[
-X:\Omega\rightarrow\mathbb{R}^d
-\]
-
-Here, \(X\) maps outcomes from the original sample space into a numerical space.
-
-This mapping allows us to define a new probability distribution on \(\mathbb{R}^d\), called the **pushforward distribution**.
-
-We denote it by \(P_X\), and define it as:
-
-\[
-P_X(B)=P\big(X^{-1}(B)\big)
-\]
-
-Equivalently,
-
-\[
-P_X(B)=P(\{\omega\in\Omega:X(\omega)\in B\})
-\]
-
-where \(B\) is a measurable subset of \(\mathbb{R}^d\).
-
-In simple words, we want to know the probability that the observed numerical value falls inside a particular set \(B\). To calculate this, we look at all the original outcomes that get mapped into \(B\), and then measure their probability using \(P\).
-
-This gives us a new probability space:
-
-\[
-\left(\mathbb{R}^d,
-\mathcal{B}(\mathbb{R}^d),
-P_X\right)
-\]
-
-Here, \(\mathcal{B}(\mathbb{R}^d)\) is the Borel sigma-algebra, which provides the measurable sets in the numerical space.
-
-Notice something interesting.
-
-Once we move to the new probability space, our calculations can be performed using \(P_X\), without explicitly referring to the original sample space \(\Omega\).
-
-And there is an even deeper point.
-
-**The original sample space is not necessarily unique.**
-
-Imagine that two different probability spaces,
-
-\[
-(\Omega_1,\mathcal{F}_1,P_1)
-\quad\text{and}\quad
-(\Omega_2,\mathcal{F}_2,P_2),
-\]
-
-are mapped into the same numerical space through two random variables, \(X_1\) and \(X_2\).
-
-It is possible that both mappings produce exactly the same distribution:
-
-\[
-P_{X_1}=P_{X_2}
-\]
-
-This means that, from the perspective of the observed numerical distribution, both underlying probability models look identical.
-
-The observed distribution alone cannot tell us which original probability space was used.
-
-This is an important limitation. Different underlying models can produce the same observable distribution. Unless we have additional information or assumptions, we cannot uniquely recover the underlying structure from the observations alone.
-
-So, our knowledge is limited, but it is not necessarily zero. We can still use physical knowledge, measurement models, and mathematical assumptions to learn more about the system.
-
-## A Better Philosophical Bridge: Immanuel Kant
-
-This brings me to another philosopher: **Immanuel Kant**.
-
-In his book *Critique of Pure Reason* (1781), Kant made a distinction between two ideas:
-
-**1. Noumenon (the thing-in-itself)**
-
-This refers to reality as it exists independently of how we perceive it. According to Kant, we cannot directly know things as they are in themselves.
-
-**2. Phenomenon (the appearance)**
-
-This refers to reality as it appears to us through our ways of perceiving and understanding the world. Our scientific knowledge is based on this world of appearances.
-
-I find this distinction more useful than Plato's cave when thinking about probability and machine learning.
-
-We can make a loose comparison:
-
-- **Noumenon:** The underlying reality that we cannot directly access.
-- **Phenomenon:** The measurable observations through which we study that reality.
-
-In probabilistic machine learning, the numerical observations \(x=X(\omega)\) and their distribution \(P_X\) play a role similar to phenomena. They are the representations available to us for mathematical analysis.
-
-However, there is one important difference: \(\Omega\) is a mathematical sample space, not necessarily Kant's noumenon itself. The probability space is part of the model we construct to describe uncertainty. Therefore, this is a philosophical analogy, not an exact mathematical equivalence.
-
-Still, the central idea is useful: **we study the world through the representations available to us, rather than having direct access to everything underlying it.**
-
-## What Does This Mean for Generative AI?
-
-Now, let us connect this idea to generative AI.
-
-When we train a diffusion model, a variational autoencoder, a normalizing flow, or an autoregressive language model, we do not attempt to reconstruct the entire underlying probability space \((\Omega,\mathcal{F},P)\).
-
-Instead, we work with observed data.
-
-For example, suppose we collect millions of images. Each image can be represented as a numerical vector:
-
-\[
-x_1,x_2,\ldots,x_n\in\mathbb{R}^d
-\]
-
-We assume that these observations provide information about an underlying data distribution \(P_X\).
-
-The goal of generative modeling is to learn a parameterized distribution:
-
-\[
-P_\theta \approx P_X
-\]
-
-Here:
-
-- \(P_X\) is the data distribution we want to model.
-- \(P_\theta\) is the distribution learned by our generative model.
-- \(\theta\) represents the model's learnable parameters.
-
-Once the model learns a sufficiently good approximation of the data distribution, it can generate new samples from \(P_\theta\).
-
-These samples may be new images, pieces of text, audio signals, or other forms of data.
-
-But notice what the model has actually learned.
-
-It has learned to approximate the distribution of the **observations**, not to recover the complete underlying reality that produced them.
-
-For example, a diffusion model learns to generate images that resemble the training data. It does not need to understand every physical detail of the objects represented in those images.
-
-Similarly, a large language model learns patterns and relationships in token sequences. Its training objective is defined over those sequences, not over the complete reality that language describes.
-
-This does not mean that generative models learn nothing about the world. The statistical patterns in data can carry meaningful information about the underlying processes. But what the model can learn depends on the data, its architecture, its training objective, and the assumptions we make.
-
-## Final Thought
-
-This brings me back to the sentence that started this discussion:
-
-*“In practice, we do not have access to the probability triplet. Instead, we measure a surrogate of it.”*
-
-I now see it as more than a technical statement.
-
-It highlights a basic limitation of scientific modeling. We do not always study a phenomenon in its complete form. We construct mathematical representations of what we can measure, and use those representations to understand, predict, and generate new observations.
-
-A random variable provides the bridge between possible outcomes and numerical observations. Its pushforward distribution describes the uncertainty we can study in that numerical space.
-
-And generative AI takes this idea one step further. It learns the distribution of observed data and uses that learned distribution to produce new samples.
-
-Perhaps the most important point is this:
-
-**Generative AI does not need access to the complete underlying reality to generate convincing observations. It needs to learn the statistical structure of the data it can observe.**
-</script>
-<script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
-<script>
-window.MathJax = {
-  tex: {
-    inlineMath: [['\\(', '\\)']],
-    displayMath: [['\\[', '\\]']]
-  },
-  options: {
-    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
-  }
-};
-(function () {
-  var source = document.getElementById('article-markdown').textContent.trim();
-  var withMath = source
-    .replace(/\\\[([\s\S]*?)\\\]/g, function (_, formula) {
-      return '\n\n<div class="math-display">\\[' + formula + '\\]</div>\n\n';
-    })
-    .replace(/\\\(([\s\S]*?)\\\)/g, function (_, formula) {
-      return '<span class="math-inline">\\(' + formula + '\\)</span>';
-    });
-  document.getElementById('article-content').innerHTML = marked.parse(withMath);
-})();
-</script>
-<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
-<script src="site.js?v=20261206-1" defer></script>
+<script src="site.js?v=20261206-2" defer></script>
 </body>
 </html>
